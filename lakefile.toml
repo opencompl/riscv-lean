@@ -1,7 +1,7 @@
 name = "RISCV"
 version = "0.1.0"
 
-defaultTargets = ["RISCV"]
+defaultTargets = ["RISCV", "Examples"]
 
 [[lean_lib]]
 name = "RISCV"
@@ -25,3 +25,7 @@ root = "Test.UserTest"
 [[lean_exe]]
 name = "decodetest"
 root = "Test.DecodeTest"
+
+[[lean_lib]]
+name = "Examples"
+roots = ["Examples.MaxAdd"]

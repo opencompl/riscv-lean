@@ -83,6 +83,25 @@ The Sail model declares its floating-point primitives (`riscv_f64Add`, …, 67 i
 bf16, f32, f64) with a single `round` function, specialised as RISC-V and Berkeley SoftFloat's
 `RISCV` build do it (canonical NaNs, tininess after rounding, saturating integer conversions).
 
+## Example: two compilations proven equivalent
+
+`Examples/MaxAdd.lean` takes `long f(long x, long y) { long m = x > y ? x : y; return m + y * 8; }`
+(`Examples/MaxAdd/f.c`), compiled by clang `-O2` once for `rv64gc` (a branch, `slli`, `add`) and
+once for `rv64gc_zba_zbb` (`max`, `sh3add`), and proves
+
+```lean
+theorem equiv (s : State) (ra : BitVec 64) (hra : ValidRa ra) :
+    ∃ tGC tZB,
+      runUntil ra 6 (s.callAt base codeGC ra) = some tGC ∧
+      runUntil ra 6 (s.callAt base codeZB ra) = some tZB ∧
+      SameObservable base 12 tGC tZB
+```
+
+i.e. from any state, both return to the caller and agree on the return value, the callee-saved
+registers and all memory outside the code. The generic pieces (`State.callAt`, `runUntil`,
+`SameObservable`, stepping lemmas) are in `RISCV/User/Call.lean`. The proof steps through the code
+with per-address fetch lemmas and closes bit-vector goals with `bv_decide`.
+
 ## Testing
 
 All tests compare against independent reference implementations:
