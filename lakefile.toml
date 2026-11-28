@@ -10,3 +10,18 @@ name = "RISCV"
 name = "Lean_RV64D"
 git = "https://github.com/opencompl/sail-riscv-lean.git"
 rev = "main"
+
+[[lean_lib]]
+name = "SoftFloat"
+
+[[lean_exe]]
+name = "floattest"
+root = "Test.FloatTest"
+
+[[lean_exe]]
+name = "usertest"
+root = "Test.UserTest"
+
+[[lean_exe]]
+name = "decodetest"
+root = "Test.DecodeTest"
