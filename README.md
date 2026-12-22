@@ -61,6 +61,13 @@ import RISCV
 This project is developed and maintained by [Tobias Grosser](https://grosser.science), [Luisa Cicolini](https://github.com/luisacicolini), [Sarah Kuhn](https://www.linkedin.com/in/sarah-l-kuhn-9b64b1226/), and [Osman Yasar](https://www.linkedin.com/in/osman-yasar-577083162/) at the [University of Cambridge](https://cam.ac.uk/). 
 
 
+## License
+
+Copyright (c) 2025-2026 The riscv-lean authors.
+
+riscv-lean is licensed under the [Apache License v2.0 with LLVM Exceptions](LICENSE) (SPDX: `Apache-2.0 WITH LLVM-exception`).
+
+
 ## Related Projects
 
 - [sail-riscv](https://github.com/riscv/sail-riscv) — Official Sail RISC-V specification
